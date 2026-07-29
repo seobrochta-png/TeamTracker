@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>TeamTrack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>TeamTrack</h1>
+      <p>Attendance and employee performance</p>
+    </div>
+    <button id="exportAllBtn" class="secondary">Export Backup</button>
+  </header>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="tab active" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="employees">Employees</button>
+    <button class="tab" data-view="attendance">Attendance</button>
+    <button class="tab" data-view="performance">Performance</button>
+    <button class="tab" data-view="reports">Reports</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="view active">
+      <div class="section-heading">
+        <div>
+          <h2>Dashboard</h2>
+          <p id="todayLabel"></p>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card"><span>Employees</span><strong id="metricEmployees">0</strong></article>
+        <article class="metric-card"><span>Present Today</span><strong id="metricPresent">0</strong></article>
+        <article class="metric-card"><span>Late Today</span><strong id="metricLate">0</strong></article>
+        <article class="metric-card"><span>Absent Today</span><strong id="metricAbsent">0</strong></article>
+        <article class="metric-card"><span>Avg. Performance</span><strong id="metricPerformance">—</strong></article>
+      </div>
+
+      <div class="two-column">
+        <article class="panel">
+          <div class="panel-title">
+            <h3>Today's Attendance</h3>
+            <button class="link-button" data-go="attendance">Open attendance</button>
+          </div>
+          <div id="todayAttendanceList" class="list empty-state">No attendance filed today.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-title">
+            <h3>Employees Needing Attention</h3>
+            <button class="link-button" data-go="performance">Review performance</button>
+          </div>
+          <div id="attentionList" class="list empty-state">No performance concerns recorded.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="employees" class="view">
+      <div class="section-heading">
+        <div><h2>Employees</h2><p>Add and manage team members.</p></div>
+        <button id="openEmployeeModal" class="primary">+ Add Employee</button>
+      </div>
+      <div class="toolbar">
+        <input id="employeeSearch" type="search" placeholder="Search employee, role, or department" />
+      </div>
+      <div id="employeeList" class="card-list"></div>
+    </section>
+
+    <section id="attendance" class="view">
+      <div class="section-heading">
+        <div><h2>Attendance</h2><p>File daily attendance and time details.</p></div>
+      </div>
+
+      <article class="panel">
+        <form id="attendanceForm" class="form-grid">
+          <label>Employee
+            <select id="attendanceEmployee" required></select>
+          </label>
+          <label>Date
+            <input id="attendanceDate" type="date" required />
+          </label>
+          <label>Status
+            <select id="attendanceStatus" required>
+              <option value="Present">Present</option>
+              <option value="Late">Late</option>
+              <option value="Absent">Absent</option>
+              <option value="Excused">Excused</option>
+              <option value="Vacation">Vacation</option>
+              <option value="Sick">Sick</option>
+            </select>
+          </label>
+          <label>Scheduled Start
+            <input id="scheduledStart" type="time" />
+          </label>
+          <label>Clock In
+            <input id="clockIn" type="time" />
+          </label>
+          <label>Clock Out
+            <input id="clockOut" type="time" />
+          </label>
+          <label class="full-width">Notes
+            <textarea id="attendanceNotes" rows="3" placeholder="Reason for absence, coaching note, documentation, etc."></textarea>
+          </label>
+          <div class="full-width form-actions">
+            <button class="primary" type="submit">File Attendance</button>
+          </div>
+        </form>
+      </article>
+
+      <div class="toolbar">
+        <input id="attendanceFilterDate" type="date" />
+        <select id="attendanceFilterEmployee"></select>
+        <button id="clearAttendanceFilters" class="secondary">Clear Filters</button>
+      </div>
+      <div id="attendanceList" class="table-wrap"></div>
+    </section>
+
+    <section id="performance" class="view">
+      <div class="section-heading">
+        <div><h2>Performance</h2><p>Record reviews, coaching, goals, and scores.</p></div>
+      </div>
+
+      <article class="panel">
+        <form id="performanceForm" class="form-grid">
+          <label>Employee
+            <select id="performanceEmployee" required></select>
+          </label>
+          <label>Review Date
+            <input id="performanceDate" type="date" required />
+          </label>
+          <label>Review Type
+            <select id="reviewType">
+              <option>Routine Review</option>
+              <option>Coaching</option>
+              <option>Recognition</option>
+              <option>Corrective Action</option>
+              <option>Probation Review</option>
+              <option>Annual Review</option>
+            </select>
+          </label>
+          <label>Quality
+            <input id="qualityScore" type="number" min="1" max="5" value="3" required />
+          </label>
+          <label>Productivity
+            <input id="productivityScore" type="number" min="1" max="5" value="3" required />
+          </label>
+          <label>Reliability
+            <input id="reliabilityScore" type="number" min="1" max="5" value="3" required />
+          </label>
+          <label>Safety
+            <input id="safetyScore" type="number" min="1" max="5" value="3" required />
+          </label>
+          <label>Teamwork
+            <input id="teamworkScore" type="number" min="1" max="5" value="3" required />
+          </label>
+          <label class="full-width">Goals / Expectations
+            <textarea id="performanceGoals" rows="3" placeholder="Specific next steps and measurable expectations"></textarea>
+          </label>
+          <label class="full-width">Manager Notes
+            <textarea id="performanceNotes" rows="4" placeholder="Accomplishments, concerns, examples, and follow-up date"></textarea>
+          </label>
+          <div class="full-width form-actions">
+            <button class="primary" type="submit">Save Performance Record</button>
+          </div>
+        </form>
+      </article>
+
+      <div class="toolbar">
+        <select id="performanceFilterEmployee"></select>
+        <select id="performanceFilterType">
+          <option value="">All review types</option>
+          <option>Routine Review</option>
+          <option>Coaching</option>
+          <option>Recognition</option>
+          <option>Corrective Action</option>
+          <option>Probation Review</option>
+          <option>Annual Review</option>
+        </select>
+        <button id="clearPerformanceFilters" class="secondary">Clear Filters</button>
+      </div>
+      <div id="performanceList" class="card-list"></div>
+    </section>
+
+    <section id="reports" class="view">
+      <div class="section-heading">
+        <div><h2>Reports</h2><p>Review trends and export records.</p></div>
+      </div>
+      <article class="panel">
+        <div class="form-grid">
+          <label>Employee
+            <select id="reportEmployee"></select>
+          </label>
+          <label>Start Date
+            <input id="reportStart" type="date" />
+          </label>
+          <label>End Date
+            <input id="reportEnd" type="date" />
+          </label>
+        </div>
+        <div class="report-actions">
+          <button id="generateReport" class="primary">Generate Report</button>
+          <button id="exportAttendanceCsv" class="secondary">Attendance CSV</button>
+          <button id="exportPerformanceCsv" class="secondary">Performance CSV</button>
+          <label class="file-label secondary">Import Backup
+            <input id="importBackup" type="file" accept=".json" hidden />
+          </label>
+        </div>
+      </article>
+      <div id="reportOutput"></div>
+    </section>
+  </main>
+
+  <dialog id="employeeModal">
+    <form id="employeeForm" method="dialog">
+      <div class="modal-header">
+        <h2 id="employeeModalTitle">Add Employee</h2>
+        <button id="closeEmployeeModal" type="button" class="icon-button" aria-label="Close">×</button>
+      </div>
+      <input id="employeeId" type="hidden" />
+      <div class="form-grid">
+        <label>Full Name
+          <input id="employeeName" required />
+        </label>
+        <label>Employee ID
+          <input id="employeeNumber" required />
+        </label>
+        <label>Job Title
+          <input id="employeeRole" required />
+        </label>
+        <label>Department
+          <input id="employeeDepartment" />
+        </label>
+        <label>Hire Date
+          <input id="employeeHireDate" type="date" />
+        </label>
+        <label>Status
+          <select id="employeeStatus">
+            <option>Active</option>
+            <option>Leave</option>
+            <option>Inactive</option>
+          </select>
+        </label>
+        <label class="full-width">Email
+          <input id="employeeEmail" type="email" />
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="cancelEmployee" class="secondary">Cancel</button>
+        <button type="submit" class="primary">Save Employee</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
